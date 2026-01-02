@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch this movie or TV series on Bolly4u. Stream high-quality content for free.">
+  <meta name="keywords" content="movie, series, streaming, free, online, watch, Bolly4u">
+  <meta name="author" content="Su Jit Thapa">
+  <title>Bolly4u - Watch Content</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="https://yflix.to/assets/uploads/2f505f3de3c99889c1a72557f3e3714fc0c457b0.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Simplified styles for details page */
+    .servers-container {
+      margin: 1.5rem 0;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    
+    .servers-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .servers-title {
+      font-size: 1.3rem;
+      margin: 0;
+      font-family: 'Manrope', sans-serif;
+    }
+    
+    .server-status {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-family: 'Manrope', sans-serif;
+    }
+    
+    .servers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.server-btn {
+  background: var(--secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+}
+
+    
+.server-btn:hover {
+  background: rgba(75, 94, 255, 0.1);
+  border-color: var(--accent);
+}
+
+.server-btn.active {
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  border-color: var(--accent);
+}
+
+    
+
+.server-name {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+  font-family: 'Manrope', sans-serif;
+}
+
+.server-quality {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.8;
+  font-family: 'Manrope', sans-serif;
+}
+
+    /* Seasons and episodes styles */
+    .seasons-container {
+      margin: 1.5rem 0;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    
+    .seasons-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .seasons-title {
+      font-size: 1.3rem;
+      margin: 0;
+      font-family: 'Manrope', sans-serif;
+    }
+    
+    .season-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .season-label {
+      font-weight: 600;
+      color: var(--muted);
+      font-family: 'Manrope', sans-serif;
+    }
+    
+    .season-dropdown {
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius);
+      background: var(--secondary);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: 'Manrope', sans-serif;
+      cursor: pointer;
+      min-width: 120px;
+    }
+    
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+    
+    .episode-btn {
+      background: var(--secondary);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 0.8rem 0.5rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .episode-btn:hover {
+      background: rgba(75, 94, 255, 0.1);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    
+    .episode-btn.active {
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+    
+    /* Movie Details Container */
+    .movie-details {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .movie-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 0 0 1rem;
+      color: var(--text);
+      line-height: 1.2;
+      font-family: 'Manrope', sans-serif;
+    }
+    
+    .description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      margin-top: 1rem;
+      opacity: 0.9;
+      font-family: 'Manrope', sans-serif;
+    }
+    
+    @media (max-width: 768px) {
+      .episodes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      }
+      
+      .seasons-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+  .servers-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.6rem;
+  }
+   .server-btn {
+    padding: 0.6rem 0.8rem;
+  }
+  
+  .server-name {
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+  }
+  
+  .server-quality {
+    font-size: 0.75rem;
+  }
+      .movie-title {
+        font-size: 1.8rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .episodes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+        gap: 0.6rem;
+      }
+      
+      .episode-btn {
+        padding: 0.6rem 0.4rem;
+        font-size: 0.9rem;
+      }
+    }
+    @media (max-width: 480px) {
+  .servers-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .server-btn {
+    padding: 0.6rem;
+  }
+  
+  .server-name {
+    font-size: 0.85rem;
+  }
+  
+  .server-quality {
+    font-size: 0.7rem;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 360px) {
+  .server-btn {
+    padding: 0.5rem;
+  }
+  
+  .server-name {
+    font-size: 0.8rem;
+  }
+  
+  .server-quality {
+    font-size: 0.65rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Snow Container -->
+  <div id="snow-container"></div>
+
+  <header class="topbar">
+    <nav class="nav-container">
+      <a href="index.html" class="logo-link">
+        <img src="https://i.ibb.co/zVNH1SF5/logo-2x.png" alt="Bolly4u Logo" class="logo">
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="player-container">
+      <div class="player-wrapper">
+        <iframe id="playerIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- Server Selection -->
+    <div class="servers-container">
+      <div class="servers-header">
+        <h3 class="servers-title">Available Servers</h3>
+        <div class="server-status" id="currentServer">Current: Upcloud Server</div>
+      </div>
+      <div class="servers-grid">
+        <button class="server-btn active" data-server="videasy">
+          <span class="server-name">Upcloud Server</span>
+          <span class="server-quality">AD Free</span>
+        </button>
+        <button class="server-btn" data-server="hindi">
+          <span class="server-name">Hindi Server</span>
+          <span class="server-quality">Hindi Audio</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Seasons and episodes container for TV shows -->
+    <div id="seasonsContainer" class="seasons-container" style="display: none;">
+      <div class="seasons-header">
+        <h3 class="seasons-title">Seasons & Episodes</h3>
+        <div class="season-selector">
+          <span class="season-label">Season:</span>
+          <select id="seasonDropdown" class="season-dropdown">
+            <option value="">Loading...</option>
+          </select>
+        </div>
+      </div>
+      
+      <div id="episodesGrid" class="episodes-grid">
+        <!-- Episodes will be populated here -->
+      </div>
+    </div>
+
+    <div class="movie-details">
+      <h1 class="movie-title"></h1>
+      <p class="description"></p>
+    </div>
+  </main>
+
+  <!-- Simplified Footer with Disclaimer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="disclaimer">
+          <h5>About Bolly4u</h5>
+          <p>Bolly4u is a streaming platform that provides access to movies and TV series for entertainment purposes. We offer a curated collection of content from various sources</p>
+  
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Bolly4u. All rights reserved. Made with ❤️ by Su Jit Thapa</p>
+    </div>
+  </footer>
+  <script src="details.js"></script>
+  <script>
+    // Snowfall effect for details page
+    function createSnow() {
+      const snowContainer = document.getElementById('snow-container');
+      const snowflakes = ['❅', '❆', '•', '❄'];
+      
+      for (let i = 0; i < 50; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.innerHTML = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.animationDuration = (Math.random() * 10 + 5) + 's';
+        snowflake.style.animationDelay = Math.random() * 5 + 's';
+        snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+        snowContainer.appendChild(snowflake);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', createSnow);
+  </script>
+</body>
+</html>

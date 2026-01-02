@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch the latest movies and TV series online on Bolly4u. Stream high-quality content for free.">
+  <meta name="keywords" content="movies, series, streaming, free, online, watch, Bolly4u">
+  <meta name="author" content="Su Jit Thapa">
+  
+  <!-- Social Media Meta Tags -->
+  <meta property="og:title" content="Bolly4u - Watch Movies & Series Online">
+  <meta property="og:description" content="Watch the latest movies and TV series online on Bolly4u. Stream high-quality content for free.">
+  <meta property="og:image" content="https://wallpapers-clan.com/wp-content/uploads/2025/06/one-piece-luffy-fashionable-pirate-desktop-wallpaper-preview.jpg">
+  <meta property="og:url" content="https://sucr.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bolly4u">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bolly4u - Watch Movies & Series Online">
+  <meta name="twitter:description" content="Watch the latest movies and TV series online on Bolly4u. Stream high-quality content for free.">
+  <meta name="twitter:image" content="https://wallpapers-clan.com/wp-content/uploads/2025/06/one-piece-luffy-fashionable-pirate-desktop-wallpaper-preview.jpg">
+  
+  <title>Bolly4u - Watch Movies & Series Online</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="https://yflix.to/assets/uploads/2f505f3de3c99889c1a72557f3e3714fc0c457b0.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Snow Container -->
+  <div id="snow-container"></div>
+
+  <!-- Enhanced Header with Navigation -->
+  <header class="topbar">
+    <nav class="nav-container">
+      <div class="nav-left">
+        <a href="/" class="logo-link">
+          <img src="https://i.ibb.co/zVNH1SF5/logo-2x.png" alt="Bolly4u Logo" class="logo">
+        </a>
+        
+        <!-- Desktop Navigation -->
+        <div class="desktop-nav">
+          <button class="nav-tab active" data-tab="home">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+            </svg>
+            Home
+          </button>
+          <button class="nav-tab" data-tab="movies">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/>
+            </svg>
+            Movies
+          </button>
+          <button class="nav-tab" data-tab="tv">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/>
+            </svg>
+            TV Series
+          </button>
+        </div>
+      </div>
+      
+      <!-- Search Container (Visible only on desktop) -->
+      <div class="search-container">
+        <form id="headerSearchForm" class="search-form">
+          <input type="search" id="headerSearchInput" placeholder="Search movies or series..." aria-label="Search movies or series" autocomplete="off">
+          <button type="submit" class="search-btn">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M10 2a8 8 0 016.32 12.9l5.44 5.45-1.41 1.41-5.45-5.44A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z"></path>
+            </svg>
+          </button>
+          <!-- Search Suggestions Dropdown -->
+          <div class="search-suggestions" id="searchSuggestions">
+            <div class="suggestions-list" id="suggestionsList">
+              <!-- Suggestions will be populated here -->
+            </div>
+          </div>
+        </form>
+      </div>
+      
+      <!-- Hamburger Menu at the end -->
+      <button class="hamburger-menu" id="hamburgerMenu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+    </nav>
+    
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+      <div class="mobile-nav-header">
+        <h3>Bolly4u</h3>
+        <button class="close-mobile-nav" id="closeMobileNav">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Mobile Navigation Links -->
+      <div class="mobile-nav-links">
+        <a href="#" class="mobile-nav-link active" data-tab="home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+          </svg>
+          Home
+        </a>
+        <a href="#" class="mobile-nav-link" data-tab="movies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/>
+          </svg>
+          Movies
+        </a>
+        <a href="#" class="mobile-nav-link" data-tab="tv">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/>
+          </svg>
+          TV Series
+        </a>
+      </div>
+      
+      <!-- Mobile Search in Menu -->
+      <div class="mobile-search-container">
+        <form id="mobileSearchForm" class="mobile-search-form">
+          <input type="search" id="mobileSearchInput" placeholder="Search movies or series..." aria-label="Search movies or series" autocomplete="off">
+          <button type="submit" class="mobile-search-btn">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M10 2a8 8 0 016.32 12.9l5.44 5.45-1.41 1.41-5.45-5.44A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z"></path>
+            </svg>
+          </button>
+          <!-- Mobile Search Suggestions -->
+          <div class="mobile-search-suggestions" id="mobileSearchSuggestions">
+            <div class="suggestions-list" id="mobileSuggestionsList">
+              <!-- Suggestions will be populated here -->
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="loading" class="loading">
+      <div class="loading-spinner"></div>
+      <p>Loading movies & series...</p>
+    </div>
+
+    <!-- Home Section -->
+    <div id="home" class="content-section active">
+      <!-- Latest Movies Section -->
+      <div class="section-grid">
+        <div class="section-header">
+          <h2 class="section-title">Latest Movies</h2>
+          <button class="view-all-btn" data-category="movie">
+            View All
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="grid" id="latest-movies-grid">
+          <!-- Content will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Latest Series Section -->
+      <div class="section-grid">
+        <div class="section-header">
+          <h2 class="section-title">Latest Series</h2>
+          <button class="view-all-btn" data-category="tv">
+            View All
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="grid" id="latest-series-grid">
+          <!-- Content will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Popular Movies Section -->
+      <div class="section-grid">
+        <div class="section-header">
+          <h2 class="section-title">Popular Movies</h2>
+          <button class="view-all-btn" data-category="movie">
+            View All
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="grid" id="popular-movies-grid">
+          <!-- Content will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Popular Series Section -->
+      <div class="section-grid">
+        <div class="section-header">
+          <h2 class="section-title">Popular Series</h2>
+          <button class="view-all-btn" data-category="tv">
+            View All
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="grid" id="popular-series-grid">
+          <!-- Content will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Hindi Movies Section -->
+      <div class="section-grid">
+        <div class="section-header">
+          <h2 class="section-title">Hindi Movies</h2>
+          <button class="view-all-btn" data-category="movie">
+            View All
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="grid" id="hindi-movies-grid">
+          <!-- Content will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Movies Section -->
+    <div id="movies" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">All Movies</h2>
+      </div>
+      <div class="grid" id="movies-grid">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>Loading movies...</p>
+        </div>
+      </div>
+      <!-- Pagination for Movies -->
+      <div id="movies-pagination" class="pagination-container"></div>
+    </div>
+
+    <!-- Series Section -->
+    <div id="tv" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">All Series</h2>
+      </div>
+      <div class="grid" id="series-grid">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>Loading series...</p>
+        </div>
+      </div>
+      <!-- Pagination for Series -->
+      <div id="series-pagination" class="pagination-container"></div>
+    </div>
+    
+    <!-- Search Results Section -->
+    <div id="searchResultsSection" class="content-section">
+      <div class="search-results-header">
+        <h2 class="search-results-title" id="searchResultsTitle">Search Results</h2>
+        <button class="clear-search" id="clearSearch">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+          Clear Search
+        </button>
+      </div>
+      <div class="grid" id="searchResultsGrid">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>Searching...</p>
+        </div>
+      </div>
+    </div>
+    
+    <template id="cardTemplate">
+      <div class="card fade-in">
+        <div class="poster-wrap">
+          <img class="poster" src="" alt="">
+          <div class="badge media-type"></div>
+          <div class="play-icon">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="30" fill="rgba(0,0,0,0.7)"/>
+              <path d="M25 20L40 30L25 40V20Z" fill="white"/>
+            </svg>
+          </div>
+        </div>
+        <div class="meta">
+          <h3 class="title"></h3>
+          <p class="release-date"></p>
+        </div>
+      </div>
+    </template>
+
+    <!-- Suggestion Item Template -->
+    <template id="suggestionTemplate">
+      <div class="suggestion-item">
+        <div class="suggestion-poster">
+          <img src="" alt="">
+        </div>
+        <div class="suggestion-info">
+          <h4 class="suggestion-title"></h4>
+          <p class="suggestion-year"></p>
+          <span class="suggestion-type"></span>
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <!-- Simplified Footer with Disclaimer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="disclaimer">
+          <h5>About Bolly4u</h5>
+          <p>Bolly4u is a streaming platform that provides access to movies and TV series for entertainment purposes. We offer a curated collection of content from various sources</p>
+  
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Bolly4u. All rights reserved. Made with ❤️ by Su Jit Thapa</p>
+    </div>
+  </footer>
+
+  <!-- Search Dialog -->
+  <dialog id="searchDialog" class="search-dialog">
+    <form id="searchForm" class="search-form">
+      <input type="search" id="searchInput" placeholder="Search movies or series..." aria-label="Search movies or series" autocomplete="off">
+      <button type="submit" class="search-submit-btn">Search</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+  <script>
+    // Snowfall effect
+    function createSnow() {
+      const snowContainer = document.getElementById('snow-container');
+      const snowflakes = ['❅', '❆', '•', '❄'];
+      
+      for (let i = 0; i < 50; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.innerHTML = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.animationDuration = (Math.random() * 10 + 5) + 's';
+        snowflake.style.animationDelay = Math.random() * 5 + 's';
+        snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+        snowContainer.appendChild(snowflake);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      createSnow();
+    });
+  </script>
+</body>
+</html>
